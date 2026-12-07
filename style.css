@@ -1,0 +1,80 @@
+@view-transition {
+    navigation: auto;
+}
+
+body {
+    background-color: black;
+    color: yellow;
+    background-image: url("img/therose.PNG");
+    background-repeat: no-repeat;
+    background-position: bottom right;
+    background-attachment: fixed;
+    background-size: auto 90vh;
+    animation: aparecer 1s ease;
+}
+
+h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    letter-spacing: 3px;
+}
+
+p {
+    font-family: "Times New Roman", serif;
+    font-size: 15px;
+}
+
+marquee {
+    font-family: "Courier New", monospace;
+}
+
+a {
+    font-family: "Palatino Linotype", "Book Antiqua", serif; 
+    color: yellow;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: white;
+}
+
+.descripcion {
+    position: fixed;
+    bottom: 40px;
+    left: 40px;
+    max-width: 380px;
+    text-align: left;
+    font-family: Georgia, "Times New Roman", serif;
+    color: white;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.copyright {
+    position: fixed;
+    bottom: 10px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    color: gray;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.construccion {
+    max-width: 500px;
+    margin: 60px auto;
+    padding: 20px;
+    background-color: black;
+    border: 12px solid;
+    border-image: repeating-linear-gradient(45deg, yellow 0 15px, black 15px 30px) 12;
+}

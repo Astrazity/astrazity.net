@@ -38,6 +38,15 @@ a:hover {
     color: white;
 }
 
+.entrada {
+    margin-top: 150px;
+}
+
+.entrada a {
+    font-size: 70px;
+    text-decoration: none;
+}
+
 .descripcion {
     position: fixed;
     bottom: 40px;
@@ -77,4 +86,31 @@ a:hover {
     background-color: black;
     border: 12px solid;
     border-image: repeating-linear-gradient(45deg, yellow 0 15px, black 15px 30px) 12;
+}
+
+@media (max-width: 700px) {
+
+    body {
+        background-size: auto 35vh;
+    }
+
+    .entrada {
+        margin-top: 60px;
+    }
+
+    .entrada a {
+        font-size: 36px;
+    }
+
+    .descripcion {
+        position: static;
+        margin: 50px auto 40px auto;
+        padding: 0 24px;
+        font-size: 15px;
+    }
+
+    .copyright {
+        position: static;
+        padding-bottom: 20px;
+    }
 }

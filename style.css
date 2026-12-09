@@ -88,6 +88,13 @@ a:hover {
     border-image: repeating-linear-gradient(45deg, yellow 0 15px, black 15px 30px) 12;
 }
 
+.proyecto {
+    color: #ffffff;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.8), 0 0 16px rgba(255, 255, 255, 0.5);
+    font-family: Ink Free, "Segoe Script", cursive;
+    font-size: 100px;
+}
+
 @media (max-width: 700px) {
 
     body {
@@ -112,5 +119,9 @@ a:hover {
     .copyright {
         position: static;
         padding-bottom: 20px;
+    }
+
+    .proyecto {
+        font-size: 40px;
     }
 }

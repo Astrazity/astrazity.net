@@ -2,15 +2,32 @@
     navigation: auto;
 }
 
-body {
+html {
     background-color: black;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
     color: yellow;
-    background-image: url("img/therose.PNG");
-    background-repeat: no-repeat;
-    background-position: bottom right;
-    background-attachment: fixed;
-    background-size: auto 90vh;
     animation: aparecer 1s ease;
+    display: flow-root;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("img/borde-izq.png"), url("img/borde-der.png");
+    background-repeat: no-repeat, no-repeat;
+    background-position: left top, right top;
+    background-size: auto 140vh, auto 140vh;
+    z-index: -1;
+    pointer-events: none;
 }
 
 h1 {
@@ -26,6 +43,7 @@ p {
 
 marquee {
     font-family: "Courier New", monospace;
+    width: 65%;
 }
 
 a {
@@ -50,7 +68,7 @@ a:hover {
 .descripcion {
     position: fixed;
     bottom: 40px;
-    left: 40px;
+    left: calc(14vh + 40px);
     max-width: 380px;
     text-align: left;
     font-family: Georgia, "Times New Roman", serif;
@@ -128,8 +146,9 @@ a:hover {
 
 @media (max-width: 700px) {
 
-    body {
-        background-size: auto 35vh;
+    body::before {
+        background-size: auto 100vh, auto 100vh;
+        opacity: 0.3;
     }
 
     .entrada {

@@ -48,7 +48,7 @@ p {
 
 marquee {
     font-family: "Courier New", monospace;
-    width: 65%;
+    width: 85%;
 }
 
 a {
@@ -75,7 +75,7 @@ a:hover {
     bottom: 40px;
     left: calc(14vh + 40px);
     max-width: 380px;
-    text-align: left;
+    text-align: justify;
     font-family: Georgia, "Times New Roman", serif;
     color: white;
     font-size: 17px;

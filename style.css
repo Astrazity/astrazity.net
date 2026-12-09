@@ -12,7 +12,12 @@ body {
     min-height: 100dvh;
     color: yellow;
     animation: aparecer 1s ease;
-    display: flow-root;
+    display: flex;
+    flex-direction: column;
+}
+
+center {
+    flex: 1;
 }
 
 body::before {
@@ -144,6 +149,43 @@ a:hover {
     line-height: 1.6;
 }
 
+.archivo {
+    position: fixed;
+    bottom: 40px;
+    right: calc(14vh + 40px);
+    margin: 0;
+}
+
+.archivo a {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    color: white;
+    text-decoration: none;
+    border: 1px solid #555555;
+    padding: 10px 24px;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.archivo a:hover {
+    color: yellow;
+    border-color: yellow;
+}
+
+.escribiendo {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #bbbbbb;
+    font-size: 20px;
+    margin-top: 60px;
+    animation: respirar 3s ease-in-out infinite;
+}
+
+@keyframes respirar {
+    50% {
+        opacity: 0.4;
+    }
+}
+
 @media (max-width: 700px) {
 
     body::before {
@@ -168,7 +210,7 @@ a:hover {
 
     .copyright {
         position: static;
-        padding-bottom: 20px;
+        padding-bottom: calc(20px + env(safe-area-inset-bottom));
     }
 
     .proyecto {
@@ -176,7 +218,27 @@ a:hover {
     }
 
     .recuadro {
-    padding: 20px;
-    margin: 20px 12px;
-}
+        padding: 20px;
+        margin: 20px 12px;
+    }
+    
+    .portada center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .portada .entrada {
+        margin-top: auto;
+    }
+
+    .portada .descripcion {
+        margin-top: auto;
+        margin-bottom: auto;
+    }
+
+    .archivo {
+        position: static;
+        margin: 0 0 40px 0;
+    }
 }

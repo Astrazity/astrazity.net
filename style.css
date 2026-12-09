@@ -95,6 +95,37 @@ a:hover {
     font-size: 100px;
 }
 
+.recuadro {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 30px 40px;
+    border: 1px solid #333333;
+    background-color: rgba(0, 0, 0, 0.6);
+    text-align: left;
+}
+
+.recuadro h3 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 34px;
+    color: white;
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.fecha {
+    font-size: 13px;
+    color: #999999;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.recuadro p,
+.recuadro li {
+    color: #dddddd;
+    line-height: 1.6;
+}
+
 @media (max-width: 700px) {
 
     body {
@@ -124,4 +155,9 @@ a:hover {
     .proyecto {
         font-size: 40px;
     }
+
+    .recuadro {
+    padding: 20px;
+    margin: 20px 12px;
+}
 }

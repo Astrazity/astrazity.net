@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>???</title>
+  <link rel="icon" type="image/png" href="img/Astrazity.PNG">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column; /* Apila la frase y el "Vuelve" uno debajo del otro */
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      background-color: #050505; /* Fondo negro profundo */
+      color: #e0e0e0;
+    }
+
+    /* Contenedor central protegido */
+    #centro {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      background: radial-gradient(circle, rgba(5,5,5,0.95) 40%, rgba(5,5,5,0) 100%);
+      padding: 20px 35px;
+    }
+
+    #mensaje {
+      margin: 0 0 12px 0;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+    }
+
+    #volver {
+      color: #888;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+
+    #volver:hover {
+      color: #ffffff;
+    }
+
+    .weird {
+      position: absolute;
+      user-select: none;
+      pointer-events: none;
+      color: #cfcfcf;
+      z-index: 1;
+    }
+
+    .temblar { animation: temblor 0.25s infinite; }
+    .fantasma { animation: desvanecer 6s infinite ease-in-out; }
+    .ambos { animation: temblor 0.2s infinite, desvanecer 5s infinite ease-in-out; }
+
+    @keyframes temblor {
+      0% { transform: translate(0, 0) rotate(var(--rot)); }
+      25% { transform: translate(1.2px, -1.2px) rotate(var(--rot)); }
+      50% { transform: translate(-1.2px, 1px) rotate(var(--rot)); }
+      75% { transform: translate(1px, 1.2px) rotate(var(--rot)); }
+      100% { transform: translate(0, 0) rotate(var(--rot)); }
+    }
+
+    @keyframes desvanecer {
+      0%, 100% { opacity: 0; }
+      50% { opacity: var(--opacidad); }
+    }
+  </style>
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <radialGradient id="esclera" cx="50%" cy="50%" r="50%">
+        <stop offset="45%" stop-color="#dcdcdc" />
+        <stop offset="80%" stop-color="#7a7a7a" />
+        <stop offset="100%" stop-color="#050505" />
+      </radialGradient>
+      <filter id="difuminado" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="1.2" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Bloque central con la frase arriba y el enlace abajo -->
+  <div id="centro">
+    <p id="mensaje">No es seguro que estes aquí.</p>
+    <a id="volver" href="index.html">← Vuelve</a>
+  </div>
+
+  <script>
+    const efectos = ['temblar', 'fantasma', 'ambos'];
+
+    function crearOjoRealista(id) {
+      return `
+        <svg width="1.5em" height="0.9em" viewBox="0 0 120 72" style="filter: url(#difuminado); overflow: visible;">
+          <defs>
+            <clipPath id="corteOjo-${id}">
+              <path d="M 6,36 Q 60,-8 114,36 Q 60,80 6,36 Z" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#corteOjo-${id})">
+            <rect width="120" height="72" fill="url(#esclera)" />
+            <circle cx="60" cy="36" r="24" fill="#030303" />
+            <circle cx="51" cy="27" r="3.2" fill="#ffffff" opacity="0.85" />
+            <circle cx="55" cy="23" r="1.2" fill="#ffffff" opacity="0.5" />
+            <path d="M 0,0 L 120,0 L 120,36 Q 60,8 0,36 Z" fill="#000000" opacity="0.45" />
+          </g>
+        </svg>
+      `;
+    }
+
+    // Reparte en una cuadrícula de 6x5 para que nunca se encimen entre sí
+    const filas = 5;
+    const columnas = 6;
+    let contador = 0;
+
+    for (let f = 0; f < filas; f++) {
+      for (let c = 0; c < columnas; c++) {
+        // Salta las celdas del puro centro para dejar libre tu mensaje
+        if (f === 2 && (c === 2 || c === 3)) continue;
+
+        const el = document.createElement('span');
+        el.classList.add('weird');
+
+        const azar = Math.random();
+        if (azar < 0.35) {
+          el.innerHTML = crearOjoRealista(contador++);
+        } else if (azar < 0.68) {
+          el.textContent = '?';
+        } else {
+          el.textContent = '¿';
+        }
+
+        // Posición dentro de su cuadrícula con un poco de desorden natural
+        const top = (f * (100 / filas)) + (Math.random() * 10 + 2);
+        const left = (c * (100 / columnas)) + (Math.random() * 10 + 2);
+
+        const tamano = Math.floor(Math.random() * 55) + 26;
+        const rotacion = Math.floor(Math.random() * 50) - 25;
+        const opacidad = (Math.random() * 0.55 + 0.35).toFixed(2);
+        const retraso = (Math.random() * 5).toFixed(2);
+
+        el.style.top = top + '%';
+        el.style.left = left + '%';
+        el.style.fontSize = tamano + 'px';
+        el.style.setProperty('--rot', rotacion + 'deg');
+        el.style.setProperty('--opacidad', opacidad);
+        el.style.opacity = opacidad;
+        el.style.transform = `rotate(${rotacion}deg)`;
+        el.style.animationDelay = `-${retraso}s`;
+
+        const efectoElegido = efectos[Math.floor(Math.random() * efectos.length)];
+        el.classList.add(efectoElegido);
+
+        document.body.appendChild(el);
+      }
+    }
+  </script>
+
+</body>
+</html>
+
+

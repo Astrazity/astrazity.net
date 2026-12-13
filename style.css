@@ -98,6 +98,44 @@ a:hover {
     color: gray;
 }
 
+.contenido-articulo {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 0 calc(14vh + 20px);
+    text-align: left;
+    line-height: 1.8;
+    font-size: 18px;
+    color: #dddddd;
+}
+
+.hide {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 10vh;
+    height: 10vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3vh;
+    color: #fff3c4;
+    text-decoration: none;
+    text-shadow: 0 0 10px rgba(255, 220, 140, 0.9), 0 0 24px rgba(255, 200, 100, 0.6);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    z-index: 5;
+}
+
+.hide:hover {
+    opacity: 1;
+}
+
+@media (hover: none), (max-width: 700px) {
+    .hide {
+        display: none;
+    }
+}
+
 @keyframes aparecer {
     from {
         opacity: 0;
@@ -119,7 +157,7 @@ a:hover {
 .proyecto {
     color: #ffffff;
     text-shadow: 0 0 6px rgba(255, 255, 255, 0.8), 0 0 16px rgba(255, 255, 255, 0.5);
-    font-family: Ink Free, "Segoe Script", cursive;
+    font-family: 'Times New Roman', Times, serif, "Segoe Script", cursive;
     font-size: 100px;
 }
 
@@ -185,6 +223,52 @@ a:hover {
     animation: respirar 3s ease-in-out infinite;
 }
 
+.lista {
+    padding: 0 calc(14vh + 20px);
+}
+
+.articulo {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 30px 40px;
+    border: 1px solid #333333;
+    background-color: rgba(0, 0, 0, 0.6);
+    text-align: left;
+}
+
+.articulo h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 40px;
+    color: white;
+    margin: 0 0 8px 0;
+}
+
+.articulo p {
+    color: #dddddd;
+    line-height: 1.6;
+}
+
+.leer {
+    display: inline-block;
+    font-family: Georgia, serif;
+    color: white;
+    text-decoration: none;
+    border: 1px solid #555555;
+    padding: 8px 22px;
+    margin-top: 10px;
+}
+
+.leer:hover {
+    color: yellow;
+    border-color: yellow;
+}
+
+.pagina-archivo .copyright {
+    position: static;
+    padding: 30px 0 20px 0;
+}
+
 @keyframes respirar {
     50% {
         opacity: 0.4;
@@ -245,5 +329,22 @@ a:hover {
     .archivo {
         position: static;
         margin: 0 0 40px 0;
+    }
+
+    .lista {
+        padding: 0 12px;
+    }
+
+    .articulo {
+        padding: 20px;
+    }
+
+    .articulo h2 {
+        font-size: 28px;
+    }
+
+    .contenido-articulo {
+        padding: 0 20px;
+        font-size: 16px;
     }
 }
